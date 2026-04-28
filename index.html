@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitch Client Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🎮 Twitch Client</div>
+            <div class="username-display" id="usernameDisplay">
+                <span class="username-label">User:</span>
+                <span class="username-value" id="username">Not Streaming</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Sidebar - Navigation -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-page="home">🏠 Home</button>
+                    <button class="nav-btn" data-page="channel">📺 Channel</button>
+                    <button class="nav-btn" data-page="streaming">🔴 Go Live</button>
+                    <button class="nav-btn" data-page="tools">🛠️ Tools</button>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content">
+                <!-- Home Page -->
+                <div class="page" id="home-page" style="display: block;">
+                    <h1>Welcome to Twitch Client</h1>
+                    <p>This is a Twitch client simulator with multiple features:</p>
+                    <ul>
+                        <li>📺 <strong>Channel Mode:</strong> Visit a channel and activate @username</li>
+                        <li>🔴 <strong>Streaming Mode:</strong> Go live and manage your stream</li>
+                        <li>👥 <strong>Follower System:</strong> Simulate follower counts (1-1,000)</li>
+                        <li>💬 <strong>Chat Spam:</strong> Send repeated messages to chat</li>
+                        <li>💰 <strong>Fake Donations:</strong> Generate random donations</li>
+                    </ul>
+                    <p>Navigate using the menu on the left to explore different features.</p>
+                </div>
+
+                <!-- Channel Page -->
+                <div class="page" id="channel-page">
+                    <h1>Visit a Channel</h1>
+                    <div class="channel-container">
+                        <div class="channel-input-group">
+                            <label for="channelName">Channel Name:</label>
+                            <input type="text" id="channelName" placeholder="Enter channel name (e.g., username123)" value="Streamer123">
+                            <button id="visitChannelBtn" class="btn btn-primary">Visit Channel</button>
+                        </div>
+
+                        <div class="channel-info" id="channelInfo" style="display: none;">
+                            <h2>Currently Viewing: <span id="currentChannel"></span></h2>
+                            <p class="status-active">✓ @username is now ACTIVE</p>
+                            <p class="info-text">You are visiting a channel. Your @username will remain active while on this page.</p>
+                        </div>
+
+                        <div class="tools-section">
+                            <h3>Channel Tools</h3>
+                            
+                            <!-- Follower Button -->
+                            <div class="tool-box">
+                                <h4>👥 Follower Simulator</h4>
+                                <div class="follower-controls">
+                                    <div class="follower-display">
+                                        <span class="follower-label">Followers:</span>
+                                        <span class="follower-count" id="followerCount">0</span>
+                                    </div>
+                                    <div class="follower-input-group">
+                                        <input type="number" id="followerInput" min="1" max="1000" placeholder="Enter number (1-1000)">
+                                        <button id="setFollowersBtn" class="btn btn-secondary">Set Followers</button>
+                                    </div>
+                                    <button id="randomFollowersBtn" class="btn btn-secondary">Random Followers</button>
+                                    <p class="helper-text">Set follower count between 1 and 1,000</p>
+                                </div>
+                            </div>
+
+                            <!-- Chat Spam Button -->
+                            <div class="tool-box">
+                                <h4>💬 Chat Spam Simulator</h4>
+                                <div class="spam-controls">
+                                    <div class="spam-input-group">
+                                        <label for="spamMessage">Message:</label>
+                                        <input type="text" id="spamMessage" placeholder="Enter message to spam" value="This is a spam message!">
+                                    </div>
+                                    <div class="spam-input-group">
+                                        <label for="spamCount">Times to Send:</label>
+                                        <input type="number" id="spamCount" min="1" max="100" value="5" placeholder="1-100">
+                                    </div>
+                                    <div class="spam-input-group">
+                                        <label for="spamDelay">Delay (ms):</label>
+                                        <input type="number" id="spamDelay" min="100" max="5000" value="500" placeholder="100-5000">
+                                    </div>
+                                    <button id="sendSpamBtn" class="btn btn-warning">Send Spam Messages</button>
+                                    <button id="clearChatBtn" class="btn btn-secondary">Clear Chat Log</button>
+                                </div>
+                                <div class="chat-log" id="chatLog">
+                                    <div class="chat-message system">Chat messages will appear here...</div>
+                                </div>
+                            </div>
+
+                            <!-- Fake Donation Button -->
+                            <div class="tool-box">
+                                <h4>💰 Fake Donation Simulator</h4>
+                                <div class="donation-controls">
+                                    <button id="generateDonationBtn" class="btn btn-success">Generate Donation</button>
+                                    <button id="autoDonateBtn" class="btn btn-secondary">Auto Donate (10x)</button>
+                                </div>
+                                <div class="donation-log" id="donationLog">
+                                    <div class="donation-item system">Donations will appear here...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Streaming Page -->
+                <div class="page" id="streaming-page">
+                    <h1>Go Live - Streaming Mode</h1>
+                    <div class="streaming-container">
+                        <div class="streaming-input-group">
+                            <label for="streamTitle">Stream Title:</label>
+                            <input type="text" id="streamTitle" placeholder="Enter stream title" value="My Awesome Stream!">
+                            <label for="streamUsername">Your Username:</label>
+                            <input type="text" id="streamUsername" placeholder="Enter your username" value="YourUsername">
+                            <button id="goLiveBtn" class="btn btn-primary">🔴 Go Live</button>
+                        </div>
+
+                        <div class="stream-info" id="streamInfo" style="display: none;">
+                            <h2 id="streamTitleDisplay"></h2>
+                            <p class="status-live">🔴 LIVE</p>
+                            <p class="info-text">You are now streaming. Your @username will remain active while streaming.</p>
+                            <div class="stream-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Viewers:</span>
+                                    <span class="stat-value" id="viewerCount">0</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Followers:</span>
+                                    <span class="stat-value" id="streamFollowerCount">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tools-section">
+                            <h3>Stream Tools</h3>
+                            
+                            <!-- Stream Follower -->
+                            <div class="tool-box">
+                                <h4>👥 Stream Follower Simulator</h4>
+                                <div class="follower-controls">
+                                    <div class="follower-display">
+                                        <span class="follower-label">Stream Followers:</span>
+                                        <span class="follower-count" id="streamFollowers">0</span>
+                                    </div>
+                                    <div class="follower-input-group">
+                                        <input type="number" id="streamFollowerInput" min="1" max="1000" placeholder="Enter number (1-1000)">
+                                        <button id="setStreamFollowersBtn" class="btn btn-secondary">Set Followers</button>
+                                    </div>
+                                    <button id="randomStreamFollowersBtn" class="btn btn-secondary">Random Followers</button>
+                                </div>
+                            </div>
+
+                            <!-- Stream Chat Spam -->
+                            <div class="tool-box">
+                                <h4>💬 Stream Chat Spam</h4>
+                                <div class="spam-controls">
+                                    <div class="spam-input-group">
+                                        <label for="streamSpamMessage">Message:</label>
+                                        <input type="text" id="streamSpamMessage" placeholder="Enter message to spam" value="Great stream!">
+                                    </div>
+                                    <div class="spam-input-group">
+                                        <label for="streamSpamCount">Times to Send:</label>
+                                        <input type="number" id="streamSpamCount" min="1" max="100" value="5" placeholder="1-100">
+                                    </div>
+                                    <div class="spam-input-group">
+                                        <label for="streamSpamDelay">Delay (ms):</label>
+                                        <input type="number" id="streamSpamDelay" min="100" max="5000" value="500" placeholder="100-5000">
+                                    </div>
+                                    <button id="sendStreamSpamBtn" class="btn btn-warning">Send Spam Messages</button>
+                                    <button id="clearStreamChatBtn" class="btn btn-secondary">Clear Chat Log</button>
+                                </div>
+                                <div class="chat-log" id="streamChatLog">
+                                    <div class="chat-message system">Chat messages will appear here...</div>
+                                </div>
+                            </div>
+
+                            <!-- Stream Donations -->
+                            <div class="tool-box">
+                                <h4>💰 Stream Donation Simulator</h4>
+                                <div class="donation-controls">
+                                    <button id="generateStreamDonationBtn" class="btn btn-success">Generate Donation</button>
+                                    <button id="autoStreamDonateBtn" class="btn btn-secondary">Auto Donate (10x)</button>
+                                </div>
+                                <div class="donation-log" id="streamDonationLog">
+                                    <div class="donation-item system">Donations will appear here...</div>
+                                </div>
+                            </div>
+
+                            <button id="stopStreamBtn" class="btn btn-danger">Stop Streaming</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Page -->
+                <div class="page" id="tools-page">
+                    <h1>Tools & Settings</h1>
+                    <div class="tools-container">
+                        <div class="tool-box">
+                            <h3>📊 Statistics</h3>
+                            <div class="stats-display">
+                                <p><strong>Total Messages Sent:</strong> <span id="totalMessages">0</span></p>
+                                <p><strong>Total Donations Simulated:</strong> <span id="totalDonations">0</span></p>
+                                <p><strong>Username Status:</strong> <span id="usernameStatus">Inactive</span></p>
+                            </div>
+                        </div>
+
+                        <div class="tool-box">
+                            <h3>🔧 Reset All Data</h3>
+                            <button id="resetAllBtn" class="btn btn-danger">Reset Everything</button>
+                            <p class="helper-text">This will reset all followers, messages, and donations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
